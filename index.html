@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>ちょっとそこまで♪ お散歩マップ | 小松眼科医院</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+      background: #FFF5EE;
+      color: #333;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: linear-gradient(160deg, #FFE4D0 0%, #FFF5EE 55%, #EEF8EE 100%);
+      padding: 56px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, #C8F0C0 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #FF7A1A;
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 6px 22px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+    .hero-title {
+      font-size: 42px;
+      font-weight: 900;
+      color: #FF7A1A;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+    .hero-sub {
+      font-size: 14px;
+      color: #FF9A50;
+      letter-spacing: 3px;
+    }
+
+    /* ─── SECTION WRAPPER ─── */
+    .card {
+      background: white;
+      border-radius: 18px;
+      margin: 16px 14px;
+      padding: 22px 18px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.06);
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #333;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 2px dashed #B09AD8;
+    }
+
+    /* ─── NOTICE ─── */
+    .notice-box {
+      background: #F0FFF6;
+      border: 1.5px solid #B0EEC8;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .notice-box p {
+      font-size: 14.5px;
+      line-height: 1.85;
+      color: #444;
+    }
+    .notice-box p + p { margin-top: 12px; }
+    .line-em { font-weight: bold; color: #06C755; }
+    .sign {
+      text-align: right;
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #666;
+    }
+
+    /* ─── FLOW ─── */
+    .flow-row {
+      display: flex;
+      gap: 10px;
+    }
+    .flow-step {
+      flex: 1;
+      border-radius: 14px;
+      padding: 16px 10px;
+      text-align: center;
+    }
+    .flow-step.s1 { background: #CFFAAA; }
+    .flow-step.s2 { background: #FFE8D4; }
+    .flow-step.s3 { background: #E4D4FA; }
+    .flow-icon { font-size: 26px; margin-bottom: 8px; }
+    .flow-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 6px;
+    }
+    .flow-desc { font-size: 11px; color: #555; line-height: 1.6; }
+
+    /* ─── SPOT LIST ─── */
+    .spots-wrapper {
+      background: white;
+      border-radius: 18px;
+      margin: 0 14px 16px;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    .spots-header {
+      padding: 22px 18px 14px;
+      border-bottom: 1px solid #F0F0F0;
+    }
+    .spots-header .card-title { margin-bottom: 0; }
+
+    .spot {
+      padding: 20px 18px;
+      border-bottom: 1px solid #F5F5F5;
+    }
+    .spot:last-child { border-bottom: none; }
+
+    .spot-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .spot-num {
+      font-size: 30px;
+      font-weight: 900;
+      color: #FF7A1A;
+      line-height: 1;
+      min-width: 34px;
+    }
+    .spot-meta { flex: 1; }
+    .spot-name {
+      font-size: 19px;
+      font-weight: 900;
+      color: #222;
+      margin-bottom: 7px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11.5px;
+      font-weight: bold;
+      padding: 3px 11px;
+      border-radius: 20px;
+      color: white;
+    }
+    .t-purple { background: #9C7FD4; }
+    .t-orange { background: #FF7A1A; }
+    .t-dark   { background: #555; }
+    .t-blue   { background: #4A9FE8; }
+    .t-pink   { background: #D9397A; }
+    .t-green  { background: #2EBD6B; }
+    .t-amber  { background: #D48A1A; }
+    .t-slate  { background: #7A8FA0; }
+
+    .spot-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      background: #F0F0F0;
+      display: block;
+    }
+    .spot-img.hidden { display: none; }
+
+    .spot-catch {
+      font-size: 16px;
+      font-weight: bold;
+      color: #222;
+      margin-bottom: 7px;
+    }
+    .spot-desc {
+      font-size: 14px;
+      line-height: 1.75;
+      color: #555;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: #FF7A1A;
+      padding: 44px 20px 48px;
+      text-align: center;
+    }
+    .footer h2 {
+      font-size: 26px;
+      font-weight: 900;
+      color: white;
+      margin-bottom: 14px;
+    }
+    .footer .info {
+      font-size: 14.5px;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+    .footer a { color: white; text-decoration: none; }
+    .footer .line-note {
+      background: rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: white;
+      line-height: 1.7;
+    }
+
+    /* ─── CALL BUTTON (floating) ─── */
+    .fab {
+      position: fixed;
+      bottom: 24px;
+      right: 18px;
+      background: #FF7A1A;
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 12px 18px;
+      border-radius: 30px;
+      text-decoration: none;
+      box-shadow: 0 4px 18px rgba(255,122,26,0.45);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      z-index: 100;
+    }
+    .fab-icon { font-size: 18px; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">小松眼科医院 プレゼンツ</div>
+    <div class="hero-title">ちょっとそこまで♪<br>お散歩マップ</div>
+    <div class="hero-sub">〜 待ち時間をワクワクに変える魔法 〜</div>
+  </div>
+
+  <!-- 院長よりご案内 -->
+  <div class="card">
+    <div class="card-title">院長よりご案内</div>
+    <div class="notice-box">
+      <p>当院は待ち時間をより快適に過ごしていただくため、<span class="line-em">LINE呼び出しシステム</span>を導入しました。</p>
+      <p>診察までの間、亀有の素敵な街を楽しんでみませんか？順番が近づいたらスマホでお知らせしますので、安心してお出かけくださいね。</p>
+      <div class="sign">小松眼科医院 院長</div>
+    </div>
+  </div>
+
+  <!-- お呼び出しの流れ -->
+  <div class="card">
+    <div class="card-title">お呼び出しの流れ</div>
+    <div class="flow-row">
+      <div class="flow-step s1">
+        <div class="flow-icon">📱</div>
+        <div class="flow-label">受付・登録</div>
+        <div class="flow-desc">受付で番号を受け取り、LINEの友達登録をします。</div>
+      </div>
+      <div class="flow-step s2">
+        <div class="flow-icon">🚶</div>
+        <div class="flow-label">外出OK！</div>
+        <div class="flow-desc">マップを見てお好きな場所へ。亀有を満喫してください！</div>
+      </div>
+      <div class="flow-step s3">
+        <div class="flow-icon">🔔</div>
+        <div class="flow-label">通知で戻る</div>
+        <div class="flow-desc">通知が来たらクリニックへ。気をつけてお戻りください。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- スポット一覧 -->
+  <div class="spots-wrapper">
+    <div class="spots-header">
+      <div class="card-title">おすすめスポット 全8か所</div>
+    </div>
+
+    <!-- 1 -->
+    <div class="spot">
+      <div class="spot-top">
+        <div class="spot-num">1</div>
+        <div class="spot-meta">
+          <div class="spot-name">Third Place cafe</div>
+          <div class="tags">
+            <span class="tag t-purple">徒歩5分</span>
+            <span class="tag t-purple">ゆったり派</span>
+          </div>
+        </div>
+      </div>
+      <img class="spot-img" src="https://tblg.k-img.com/restaurant/images/Rvw/343683/664b9deb8675cdd879df6262c43c3b4.jpg" alt="Third Place cafe" onerror="this.classList.add('hidden')">
+      <div class="spot-catch">駅近のおしゃれ空間</div>
+      <div class="spot-desc">こだわりのコーヒーとスイーツが楽しめる人気のカフェ。自分だけの「第3の場所」として、読書やスマホを楽しみながら静かな時間を過ごせます。</div>
+    </div>
+
+    <!-- 2 -->
+    <div class="spot">
+      <div class="spot-top">
+        <div class="spot-num">2</div>
+        <div class="spot-meta">
+          <div class="spot-name">カフェ こぼれび</div>
+          <div class="tags">
+            <span class="tag t-orange">徒歩4分</span>
+            <span class="tag t-orange">癒やし派</span>
+          </div>
+        </div>
+      </div>
+      <img class="spot-img" src="https://assets.st-note.com/img/1769253658-mBMaQKL8nXjGeSDgPpqFR7Uc.jpg?width=800&height=800&fit=bounds&quality=85" alt="カフェ こぼれび" onerror="this.classList.add('hidden')">
+      <div class="spot-catch">光が差し込む隠れ家</div>
+      <div class="spot-desc">名前の通り、温かい光に包まれるような穏やかなカフェ。落ち着いたインテリアの中で、待ち時間を忘れてリラックスできる素敵なスポットです。</div>
+    </div>
+
+    <!-- 3 -->
+    <div class="spot">
+      <div class="spot-top">
+        <div class="spot-num">3</div>
+        <div class="spot-meta">
+          <div class="spot-name">喫茶 泥人形</div>
+          <div class="tags">
+            <span class="tag t-dark">徒歩2分</span>
+            <span class="tag t-dark">超近場！</span>
+          </div>
+        </div>
+      </div>
+      <img class="spot-img" src="https://sho-waretorokennkyuujyo.com/wp-content/uploads/2024/02/20240222143930_IMG_97503-1024x683.jpg" alt="喫茶 泥人形" onerror="this.classList.add('hidden')">
+      <div class="spot-catch">昭和レトロな地下空間</div>
+      <div class="spot-desc">医院からすぐ！階段を降りると広がるノスタルジックな世界。静かなジャズが流れる店内で、美味しいコーヒーとともに大人な待ち時間を。</div>
+    </div>
+
+    <!-- 4 -->
+    <div class="spot">
+      <div class="spot-top">
+        <div class="spot-num">4</div>
+        <div class="spot-meta">
+          <div class="spot-name">アリオ亀有</div>
+          <div class="tags">
+            <span class="tag t-blue">徒歩7分</span>
+            <span class="tag t-blue">お買い物派</span>
+          </div>
+        </div>
+      </div>
+      <img class="spot-img" src="https://www.toda.co.jp/works/assets/img/188.jpg" alt="アリオ亀有" onerror="this.classList.add('hidden')">
+      <div class="spot-catch">雨の日でも安心！</div>
+      <div class="spot-desc">本屋、雑貨、100円ショップ…何でも揃う大型施設。ウィンドウショッピングをしているだけで、長い待ち時間もあっという間に過ぎちゃいます。</div>
+    </div>
+
+    <!-- 5 -->
+    <div class="spot">
+      <div class="spot-top">
+        <div class="spot-num">5</div>
+        <div class="spot-meta">
+          <div class="spot-name">リリオ館（Lirio）</div>
+          <div class="tags">
+            <span class="tag t-pink">徒歩4分</span>
+            <span class="tag t-pink">駅前便利</span>
+          </div>
+        </div>
+      </div>
+      <img class="spot-img" src="https://www.k-mil.gr.jp/institution/lirio/img/main_pics.jpg" alt="リリオ館" onerror="this.classList.add('hidden')">
+      <div class="spot-catch">駅前でサクッと用足し</div>
+      <div class="spot-desc">TSUTAYAやダイソー、しまむらなど便利なショップが集結。日常のちょっとしたお買い物を済ませるのにぴったりの、頼れる駅前スポットです。</div>
+    </div>
+
+    <!-- 6 -->
+    <div class="spot">
+      <div class="spot-top">
+        <div class="spot-num">6</div>
+        <div class="spot-meta">
+          <div class="spot-name">亀有香取神社</div>
+          <div class="tags">
+            <span class="tag t-green">徒歩5分</span>
+            <span class="tag t-green">リフレッシュ</span>
+          </div>
+        </div>
+      </div>
+      <img class="spot-img" src="https://marri-marri.jp/gentry/wp-content/uploads/kameari-katori_20240711150235_3.jpg" alt="亀有香取神社" onerror="this.classList.add('hidden')">
+      <div class="spot-catch">緑あふれる境内の散策</div>
+      <div class="spot-desc">運気アップのお参りと、境内のパティスリーでおやつタイム。お天気の良い日は、ベンチに座って自然の風を感じるのが一番の贅沢です。</div>
+    </div>
+
+    <!-- 7 -->
+    <div class="spot">
+      <div class="spot-top">
+        <div class="spot-num">7</div>
+        <div class="spot-meta">
+          <div class="spot-name">葛飾伊勢屋</div>
+          <div class="tags">
+            <span class="tag t-amber">徒歩4分</span>
+            <span class="tag t-amber">手土産に</span>
+          </div>
+        </div>
+      </div>
+      <img class="spot-img" src="https://cdn.4travel.jp/img/thumbnails/imk/tips_pict/19/72/34/220x220_19723409.jpg?updated_at=1719637230" alt="葛飾伊勢屋" onerror="this.classList.add('hidden')">
+      <div class="spot-catch">名物！両さんどら焼き</div>
+      <div class="spot-desc">家族へのお土産に喜ばれる老舗の和菓子屋さん。活気ある商店街を歩きながら、下町の味を堪能してみてください。大福も絶品ですよ！</div>
+    </div>
+
+    <!-- 8 -->
+    <div class="spot">
+      <div class="spot-top">
+        <div class="spot-num">8</div>
+        <div class="spot-meta">
+          <div class="spot-name">亀有図書館</div>
+          <div class="tags">
+            <span class="tag t-slate">徒歩6分</span>
+            <span class="tag t-slate">静かに過ごす</span>
+          </div>
+        </div>
+      </div>
+      <img class="spot-img" src="http://www.tosyokan-navi.com/image/000105-01.jpg" alt="亀有図書館" onerror="this.classList.add('hidden')">
+      <div class="spot-catch">新聞・雑誌でゆったり</div>
+      <div class="spot-desc">夏は涼しく冬は暖かい、最強の無料スポット。最新の雑誌や本を読みながら、静かな環境で順番を待つことができます。お財布にも優しい！</div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <h2>小松眼科医院</h2>
+    <div class="info">
+      〒125-0061 東京都葛飾区亀有3-35-2<br>
+      お困りの際は <a href="tel:03-3690-2840">03-3690-2840</a>
+    </div>
+    <div class="line-note">
+      診察の順番はLINEの「呼び出し状況」から<br>いつでもリアルタイムで確認できます！
+    </div>
+  </div>
+
+  <!-- 電話ボタン（固定） -->
+  <a class="fab" href="tel:03-3690-2840">
+    <span class="fab-icon">📞</span>お電話はこちら
+  </a>
+
+</body>
+</html>
